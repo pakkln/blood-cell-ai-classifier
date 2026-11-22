@@ -16,13 +16,15 @@ Status: Core implementation complete; final documentation and notebook cleanup p
 ### Final Results
 | Metric | Validation | Test |
 |---|---:|---:|
-| Accuracy | 90.36% | 89.48% |
-| Loss | 0.2852 | 0.3087 |
-| Macro F1 | 0.8904 | 0.8804 |
+| Accuracy | 89.19% | 87.96% |
+| Loss | 0.3277 | 0.3491 |
+| Macro F1 | 0.8741 | 0.8621 |
 
-Selected checkpoint: `models/bloodmnist_cnn_10epochs.pth`
+Selected checkpoint: `models/bloodmnist_cnn_10epochs.pth` (best validation loss, epoch 9 of 10)
 
-Checkpoint SHA256: `8884f42fa148ab57a5ed9d11c15cbf6998c1394171048708041d737211a74f6d`
+Checkpoint SHA256: `2b1b021cfc623940f2bf531aedb00d5951f29e482918e7a53a03071f6d0251db`
+
+Reproduce: `python -m scripts.evaluate_test` → `results/bloodmnist_test_results.json`, `results/confusion_matrix.png`
 
 ### Verified Engineering Work
 - Implemented CNN training and validation loops
@@ -35,8 +37,8 @@ Checkpoint SHA256: `8884f42fa148ab57a5ed9d11c15cbf6998c1394171048708041d737211a7
 - Committed and pushed Phase 1 source files to GitHub
 
 ### Known Limitations
-- Frequent confusion between classes 3 and 5
-- Training-run continuity was not fully established
+- Frequent confusion into class 3 (immature granulocytes), mainly from classes 5 (monocyte) and 0 (basophil)
+- Earlier docs reported 89.48% for a checkpoint (SHA256 `8884f42f…`) that was never committed; all numbers now refer to the committed checkpoint and are reproduced by `scripts/evaluate_test.py`
 - External clinical generalization has not been evaluated
 - Not intended for medical diagnosis
 

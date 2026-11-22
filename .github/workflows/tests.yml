@@ -26,5 +26,8 @@ jobs:
       - name: Generate parquet
         run: python -m scripts.stage_metadata
 
+      - name: Evaluate checkpoint on test set
+        run: python -m scripts.evaluate_test
+
       - name: Run tests
         run: python -m pytest -v

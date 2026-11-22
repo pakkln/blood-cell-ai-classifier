@@ -43,9 +43,9 @@ def load_sample_image(raw_path: Path, metadata_row):
         #find correct image array
         image_array = dataset[f"{split}_images"][index]
 
-    image = Image.fromarray()
+    image = Image.fromarray(image_array)
 
-    image_tensor = image.ToTensor()
+    image_tensor = ToTensor()(image)  # HWC uint8 -> CHW float [0, 1], same as training
 
     return image_tensor
 
